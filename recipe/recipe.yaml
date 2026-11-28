@@ -1,0 +1,40 @@
+schema_version: 1
+package:
+  name: ciel
+  version: "2.6.1"
+source:
+  url: https://files.pythonhosted.org/packages/59/24/98ac927526ce8e42e825e7ec33502b6f80bec16243e8d6da3647aa2e36a4/ciel-2.6.1.tar.gz
+  sha256: e4fcfb303f5c603752b51541c4cf47baf6b08f300f5df65d36372234451896ec
+build:
+  number: 0
+  noarch: python
+  script: $PYTHON -m pip install . --no-build-isolation --no-deps --no-index
+  python:
+    entry_points:
+      - ciel = ciel.__main__:cli
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=1
+  run:
+    - python >=${{ python_min }}
+    - click >=8,<8.5
+    - httpx >=0.22,<0.29
+    - pcpp >=1.2,<2
+    - pyyaml >=5,<7
+    - rich >=12,<16
+    - zstandard >=0.19,<1
+tests:
+  - script:
+      - ciel --help
+      - python -c 'import ciel'
+about:
+  homepage: https://github.com/fossi-foundation/ciel
+  repository: https://github.com/fossi-foundation/ciel
+  license: Apache-2.0
+  license_file: ${{ RECIPE_DIR }}/LICENSE
+  summary: Manager for open-source process design kits
+extra:
+  recipe-maintainers:
+    - duyhieubui
