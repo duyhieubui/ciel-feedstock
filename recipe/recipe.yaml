@@ -5,8 +5,10 @@ package:
 source:
   url: https://files.pythonhosted.org/packages/59/24/98ac927526ce8e42e825e7ec33502b6f80bec16243e8d6da3647aa2e36a4/ciel-2.6.1.tar.gz
   sha256: e4fcfb303f5c603752b51541c4cf47baf6b08f300f5df65d36372234451896ec
+  patches:
+    - close-pdk-archive.patch
 build:
-  number: 0
+  number: 1
   noarch: python
   script: $PYTHON -m pip install . --no-build-isolation --no-deps --no-index
   python:

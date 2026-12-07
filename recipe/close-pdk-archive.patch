@@ -1,0 +1,17 @@
+Close the decompression stream before deleting the downloaded archive.
+TarFile does not close a stream it was given by its caller.
+
+--- a/ciel/manage.py
++++ b/ciel/manage.py
+@@ -208,8 +208,9 @@
+                             f.write(chunk)
+ 
+                 with console.status(f"Unpacking {asset.filename}…"):
+-                    stream = zstd.open(tarball_path, mode="rb")
+-                    with tarfile.TarFile(fileobj=stream, mode="r") as tf:
++                    with zstd.open(tarball_path, mode="rb") as stream, tarfile.TarFile(
++                        fileobj=stream, mode="r"
++                    ) as tf:
+                         for file in tf:
+                             if file.isdir():
+                                 continue
